@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laporan Hasil Scan Keamanan Web</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f4f4;
+      }
+      h1,
+      h2 {
+        color: #333;
+      }
+      .container {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .summary {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+      th {
+        background-color: #007bff;
+        color: white;
+      }
+      .risk-Tinggi {
+        background-color: #ffcdd2;
+      }
+      .risk-Sedang {
+        background-color: #fff9c4;
+      }
+      .risk-Rendah {
+        background-color: #c8e6c9;
+      }
+      .mitigation-row td {
+        background-color: #f0f8ff;
+        padding: 10px;
+        font-size: 0.9em;
+        border: 1px solid #ddd;
+      }
+      .mitigation-row p {
+        margin-top: 5px;
+        white-space: pre-wrap; /* To preserve formatting */
+      }
+      .cvss-badge {
+        padding: 0.35em 0.65em;
+        font-size: 0.8em;
+        font-weight: 700;
+        color: #fff;
+        border-radius: 0.25rem;
+        display: inline-block;
+        padding: 0.35em 0.65em;
+        font-size: 0.75em;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: 0.25rem;
+      }
+      .cvss-none {
+        background-color: #707070;
+      }
+      .cvss-low {
+        background-color: #53aa33;
+      }
+      .cvss-medium {
+        background-color: #fca000;
+      }
+      .cvss-high {
+        background-color: #e44325;
+      }
+      .cvss-critical {
+        background-color: #b80000;
+      }
+      code {
+        font-family: "Courier New", Courier, monospace;
+        background-color: #eee;
+        padding: 2px 4px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      .explanation-cell ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      .explanation-cell li {
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Laporan Hasil Scan Keamanan Web</h1>
+      <div class="summary">
+        <h2>Ringkasan</h2>
+        <p><strong>Target URL:</strong> {{ target_url }}</p>
+        <p><strong>Waktu Scan:</strong> {{ scan_time }}</p>
+        <p>
+          <strong>Total Kerentanan Ditemukan:</strong> {{ findings | length }}
+        </p>
+      </div>
+
+      <h2>Detail Temuan</h2>
+      {% if findings %}
+      <table>
+        <thead>
+          <tr>
+            <th>URL Terdampak</th>
+            <th>Jenis Kerentanan</th>
+            <th>Detail</th>
+            <th>Risiko</th>
+            <th>Payload</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in findings %}
+          <tr class="risk-{{ item.risk }}">
+            <td>{{ item.affected_url }}</td>
+            <td>{{ item.vulnerability }}</td>
+            <td>{{ item.details }}</td>
+            <td>{{ item.risk }}</td>
+            <td><code>{{ item.payload | default('N/A') }}</code></td>
+          </tr>
+          <tr class="mitigation-row">
+            <td colspan="5">
+              <strong>Rekomendasi Mitigasi:</strong>
+              <p>{{ item.mitigation }}</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <h2 style="margin-top: 40px">Penilaian CVSS v3.1</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kerentanan</th>
+            <th>Skor CVSS</th>
+            <th>Tingkat Keparahan</th>
+            <th>Vektor CVSS</th>
+            <th>Keterangan Vektor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for finding in findings %}
+          <tr>
+            <td>{{ finding.vulnerability }}</td>
+            <td>
+              <span class="cvss-badge cvss-{{ finding.cvss_level | lower }}"
+                >{{ finding.cvss_score }}</span
+              >
+            </td>
+            <td>
+              <span class="cvss-badge cvss-{{ finding.cvss_level | lower }}"
+                >{{ finding.cvss_level }}</span
+              >
+            </td>
+            <td>
+              <code>{{ finding.cvss_vector }}</code>
+            </td>
+            <td class="explanation-cell">
+              {{ finding.cvss_explanation | safe }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>Tidak ada kerentanan yang ditemukan.</p>
+      {% endif %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Database & Logs
+*.db
+*.sqlite
+*.log
+
+# Private/Sensitive info
+activation key.txt
+*_key.txt
+secrets.json
+
+# IDEs
+.vscode/
+.idea/
+
+# System
+Thumbs.db
+Desktop.ini
+
+# Output/Reports
+*.html
+!template.html
