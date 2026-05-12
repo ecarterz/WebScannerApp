@@ -65,4 +65,4 @@ Jika Anda memiliki file `Main.exe` atau `WebAppScanner.exe`:
 
 ---
 **Disclaimer**: Aplikasi ini dibuat untuk tujuan edukasi dan pengujian keamanan secara legal (Ethical Hacking). Penulis tidak bertanggung jawab atas penyalahgunaan alat ini untuk menyerang sistem tanpa izin.
-**Credit by Elric**
+**Credit by Hendryck Permana**
